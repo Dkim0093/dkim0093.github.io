@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Develop — Business Plan & Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0a;
+  --surface: #111111;
+  --surface2: #1a1a1a;
+  --border: #2a2a2a;
+  --border2: #333;
+  --text: #e8e4dc;
+  --muted: #6b6560;
+  --muted2: #4a4540;
+  --accent: #e8c547;
+  --accent2: #c4956a;
+  --red: #e05c4a;
+  --green: #5aab7e;
+  --blue: #5a8fab;
+  --serif: 'Playfair Display', Georgia, serif;
+  --mono: 'IBM Plex Mono', monospace;
+  --sans: 'IBM Plex Sans', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.65;
+  min-height: 100vh;
+}
+
+/* ── NAV ── */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10,10,10,0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0 32px;
+  height: 48px;
+  overflow-x: auto;
+}
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--accent);
+  margin-right: 32px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-style: italic;
+}
+.nav-link {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0 16px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 0.15s, border-color 0.15s;
+  flex-shrink: 0;
+}
+.nav-link:hover { color: var(--text); }
+.nav-link.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ── SECTIONS ── */
+.section { display: none; }
+.section.active { display: block; }
+
+/* ── COVER ── */
+.cover {
+  min-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 60px;
+  position: relative;
+  overflow: hidden;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 800px 600px at 80% 40%, rgba(232,197,71,0.04) 0%, transparent 70%),
+    radial-gradient(ellipse 600px 400px at 20% 70%, rgba(196,149,106,0.03) 0%, transparent 60%);
+  pointer-events: none;
+}
+.cover-eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 24px;
+}
+.cover-title {
+  font-family: var(--serif);
+  font-size: clamp(56px, 10vw, 100px);
+  line-height: 0.95;
+  font-weight: 700;
+  margin-bottom: 32px;
+  color: var(--text);
+}
+.cover-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+.cover-tagline {
+  font-size: 18px;
+  color: var(--muted);
+  max-width: 500px;
+  line-height: 1.5;
+  margin-bottom: 48px;
+  font-weight: 300;
+}
+.cover-stats {
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+.cover-stat-num {
+  font-family: var(--serif);
+  font-size: 36px;
+  color: var(--accent2);
+  display: block;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.cover-stat-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.cover-divider {
+  position: absolute;
+  right: 60px;
+  top: 80px;
+  bottom: 80px;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--border), transparent);
+}
+.cover-side {
+  position: absolute;
+  right: 80px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.cover-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 10px 16px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.cover-pill span {
+  color: var(--accent);
+  margin-right: 8px;
+}
+@media (max-width: 700px) {
+  .cover { padding: 48px 24px; }
+  .cover-side, .cover-divider { display: none; }
+}
+
+/* ── CONTENT LAYOUT ── */
+.content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 40px 100px;
+}
+@media (max-width: 600px) { .content { padding: 40px 20px 80px; } }
+
+/* ── SECTION HEADER ── */
+.section-header {
+  margin-bottom: 48px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.section-eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text);
+}
+.section-title em { font-style: italic; color: var(--accent2); }
+.section-subtitle {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 28px;
+  margin-bottom: 16px;
+}
+.card-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.card-title {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 400;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+.card-body {
+  font-size: 14px;
+  color: #9e9890;
+  line-height: 1.6;
+}
+.card-accent { border-left: 3px solid var(--accent); }
+.card-red { border-left: 3px solid var(--red); }
+.card-green { border-left: 3px solid var(--green); }
+.card-blue { border-left: 3px solid var(--blue); }
+
+/* ── GRID ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+@media (max-width: 640px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+}
+
+/* ── METRIC CARDS ── */
+.metric-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 24px;
+  text-align: center;
+}
+.metric-num {
+  font-family: var(--serif);
+  font-size: 36px;
+  color: var(--accent);
+  display: block;
+  line-height: 1;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+.metric-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 6px;
+}
+.metric-sub {
+  font-size: 12px;
+  color: var(--muted2);
+  line-height: 1.4;
+}
+
+/* ── ROADMAP ── */
+.roadmap { position: relative; }
+.roadmap-track {
+  position: absolute;
+  left: 20px;
+  top: 28px;
+  bottom: 28px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--accent), var(--accent2), var(--border));
+}
+.phase {
+  display: flex;
+  gap: 28px;
+  margin-bottom: 32px;
+  align-items: flex-start;
+}
+.phase-dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  position: relative;
+  z-index: 1;
+  transition: border-color 0.2s, color 0.2s;
+}
+.phase.current .phase-dot {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(232,197,71,0.08);
+}
+.phase-content {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 20px 24px;
+  margin-top: 4px;
+}
+.phase.current .phase-content {
+  border-color: rgba(232,197,71,0.3);
+}
+.phase-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.phase-title {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--text);
+}
+.phase-time {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  background: rgba(232,197,71,0.08);
+  border: 1px solid rgba(232,197,71,0.2);
+  padding: 3px 10px;
+}
+.phase-tasks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.phase-tasks li {
+  font-size: 13px;
+  color: #9e9890;
+  padding-left: 18px;
+  position: relative;
+  line-height: 1.5;
+}
+.phase-tasks li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--muted2);
+  font-size: 11px;
+  top: 1px;
+}
+.phase-tasks li strong {
+  color: var(--text);
+  font-weight: 500;
+}
+.phase-milestone {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ms-label { color: var(--muted); margin-right: 8px; }
+.ms-green { color: var(--green); }
+.ms-amber { color: var(--accent); }
+.ms-blue  { color: var(--blue); }
+
+/* ── FINANCIAL TABLE ── */
+.fin-table { width: 100%; border-collapse: collapse; margin: 24px 0; }
+.fin-table th {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 400;
+}
+.fin-table td {
+  font-size: 13px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border2);
+  color: #9e9890;
+}
+.fin-table tr:hover td { background: var(--surface2); }
+.fin-table .row-label { color: var(--text); font-weight: 500; }
+.fin-table .num { font-family: var(--mono); text-align: right; }
+.fin-table .pos { color: var(--green); }
+.fin-table .highlight td { color: var(--text); font-weight: 500; }
+.fin-table .section-row td {
+  background: var(--surface2);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+}
+
+/* ── RISK TABLE ── */
+.risk-row {
+  display: grid;
+  grid-template-columns: 180px 80px 1fr;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+}
+@media (max-width: 600px) {
+  .risk-row { grid-template-columns: 1fr; gap: 8px; }
+}
+.risk-name { font-size: 13px; font-weight: 500; color: var(--text); }
+.risk-badge {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  display: inline-block;
+  width: fit-content;
+}
+.rb-high { background: rgba(224,92,74,0.15); color: var(--red); border: 1px solid rgba(224,92,74,0.3); }
+.rb-med { background: rgba(232,197,71,0.1); color: var(--accent); border: 1px solid rgba(232,197,71,0.2); }
+.rb-low { background: rgba(90,171,126,0.1); color: var(--green); border: 1px solid rgba(90,171,126,0.2); }
+.risk-mitigation { font-size: 13px; color: #9e9890; line-height: 1.5; }
+
+/* ── QUOTE BLOCK ── */
+.pullquote {
+  border-left: 3px solid var(--accent);
+  padding: 20px 28px;
+  margin: 32px 0;
+  background: rgba(232,197,71,0.03);
+}
+.pullquote p {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.pullquote cite {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── COMPARISON ── */
+.comp-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  margin-bottom: 1px;
+}
+.comp-cell {
+  background: var(--surface);
+  padding: 14px 18px;
+  font-size: 13px;
+  color: #9e9890;
+  line-height: 1.4;
+}
+.comp-cell.header {
+  background: var(--surface2);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 400;
+}
+.comp-cell.highlight { background: rgba(232,197,71,0.05); color: var(--text); }
+.comp-cell.win { color: var(--green); }
+.comp-cell.lose { color: var(--red); }
+
+/* ── CHECKLIST ── */
+.checklist { display: flex; flex-direction: column; gap: 10px; }
+.check-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.check-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.ci-done { background: rgba(90,171,126,0.15); color: var(--green); }
+.ci-now  { background: rgba(232,197,71,0.15); color: var(--accent); }
+.ci-next { background: var(--surface2); color: var(--muted); }
+.check-text { font-size: 13px; line-height: 1.5; color: #9e9890; }
+.check-text strong { color: var(--text); font-weight: 500; }
+
+/* ── PROSE ── */
+.prose { color: #9e9890; font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
+.prose strong { color: var(--text); font-weight: 500; }
+.h3 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--text);
+  margin: 32px 0 16px;
+}
+.h4 {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 24px 0 12px;
+}
+.divider { border: none; border-top: 1px solid var(--border); margin: 36px 0; }
+
+/* ── SCENARIO TABS ── */
+.scenario-tabs { display: flex; gap: 0; margin-bottom: 0; border-bottom: 1px solid var(--border); }
+.scenario-tab {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  cursor: pointer;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.scenario-tab:hover { color: var(--text); }
+.scenario-tab.active.cons { color: var(--red); border-bottom-color: var(--red); }
+.scenario-tab.active.base { color: var(--accent); border-bottom-color: var(--accent); }
+.scenario-tab.active.opt  { color: var(--green); border-bottom-color: var(--green); }
+.scenario-panel { display: none; }
+.scenario-panel.active { display: block; }
+
+/* ── SCROLL HINT ── */
+.scroll-hint {
+  text-align: center;
+  padding: 20px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted2);
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav class="nav">
+  <div class="nav-logo">Develop.</div>
+  <div class="nav-link active" onclick="showSection('cover', this)">Overview</div>
+  <div class="nav-link" onclick="showSection('product', this)">Product</div>
+  <div class="nav-link" onclick="showSection('market', this)">Market</div>
+  <div class="nav-link" onclick="showSection('roadmap', this)">Roadmap</div>
+  <div class="nav-link" onclick="showSection('financials', this)">Financials</div>
+  <div class="nav-link" onclick="showSection('gtm', this)">Go-to-Market</div>
+  <div class="nav-link" onclick="showSection('risks', this)">Risks</div>
+</nav>
+
+<!-- ══════════════════════════════════
+     COVER / OVERVIEW
+══════════════════════════════════ -->
+<section id="cover" class="section active">
+  <div class="cover">
+    <div class="cover-eyebrow">Confidential · Business Plan · 2025</div>
+    <div class="cover-title"><em>Develop.</em></div>
+    <div class="cover-tagline">A weekly ritual app for the people who matter most to you. Photos and voice memos, sealed together, developing on Sunday night.</div>
+    <div class="cover-stats">
+      <div>
+        <span class="cover-stat-num">$4.2B</span>
+        <span class="cover-stat-label">Addressable market (photo memory apps)</span>
+      </div>
+      <div>
+        <span class="cover-stat-num">18mo</span>
+        <span class="cover-stat-label">Timeline to Series A readiness</span>
+      </div>
+      <div>
+        <span class="cover-stat-num">$0</span>
+        <span class="cover-stat-label">Capital needed for MVP</span>
+      </div>
+    </div>
+    <div class="cover-divider"></div>
+    <div class="cover-side">
+      <div class="cover-pill"><span>●</span> Founded 2025</div>
+      <div class="cover-pill"><span>●</span> Stage: Pre-seed</div>
+      <div class="cover-pill"><span>●</span> Location: Berkeley, CA</div>
+      <div class="cover-pill"><span>●</span> Team: 1–2 founders</div>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="section-header">
+      <div class="section-eyebrow">Executive Summary</div>
+      <div class="section-title">The problem in one sentence.<br><em>Dispo and Lapse built the aesthetic.</em><br>Nobody built the ritual.</div>
+      <div class="section-subtitle">Develop is not a better disposable camera app. It's the first relationship ritual app — weekly, intimate, irreplaceable, and monetized from session one through physical prints.</div>
+    </div>
+
+    <div class="grid-3">
+      <div class="metric-card">
+        <span class="metric-num">$18</span>
+        <span class="metric-label">Avg. print order</span>
+        <span class="metric-sub">Revenue at the exact moment of peak emotional engagement</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-num">9pm</span>
+        <span class="metric-label">Sunday ritual</span>
+        <span class="metric-sub">Weekly appointment mechanic Lapse and Dispo never built</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-num">1yr+</span>
+        <span class="metric-label">Time capsule mode</span>
+        <span class="metric-sub">Rolls that develop in months — churn requires missing the moment</span>
+      </div>
+    </div>
+
+    <div class="pullquote">
+      <p>"The thing that makes Develop different from every competitor is that the voice memo cannot be faked, cannot be filtered, and cannot be replicated by any AI. It is irreplaceable."</p>
+      <cite>Core product thesis</cite>
+    </div>
+
+    <div class="grid-2">
+      <div class="card card-accent">
+        <div class="card-label">The opportunity</div>
+        <div class="card-title">Three unsolved problems in one product</div>
+        <div class="card-body">Dispo failed from a founder scandal, not a bad idea. Lapse failed from no business model and novelty-only retention. Both failed to make the social ritual the actual product. Develop solves all three — different mechanic, built-in revenue, and ritual-first architecture.</div>
+      </div>
+      <div class="card card-green">
+        <div class="card-label">The founder advantage</div>
+        <div class="card-title">You are the target user, at the target school</div>
+        <div class="card-body">45,000 students in a 1-mile radius at Berkeley, all navigating the exact emotional moment Develop is built for — the last summer with old friends, the first semester meeting new ones. You have zero customer acquisition cost for your first 500 users.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     PRODUCT
+══════════════════════════════════ -->
+<section id="product" class="section">
+  <div class="content">
+    <div class="section-header">
+      <div class="section-eyebrow">Product</div>
+      <div class="section-title">What <em>Develop</em> actually is</div>
+      <div class="section-subtitle">Three interlocking mechanics that create something no competitor has built.</div>
+    </div>
+
+    <div class="h3">The Core Loop</div>
+
+    <div class="card card-accent" style="margin-bottom:12px">
+      <div class="card-label">Mechanic 01 — The sealed roll</div>
+      <div class="card-title">Shoot. Speak. Seal. Wait.</div>
+      <div class="card-body">You and up to 8 close people share a roll. Anyone adds a photo at any moment during the week. Before each photo locks, you record a 10-second voice memo — what you're thinking, why you took this, what this moment feels like. The voice memo seals with the photo. Neither is visible to anyone — including yourself — until the roll develops. No editing. No filters. No second-guessing. Just a sealed moment traveling through time.</div>
+    </div>
+
+    <div class="card card-blue" style="margin-bottom:12px">
+      <div class="card-label">Mechanic 02 — The Sunday ritual</div>
+      <div class="card-title">Sunday 9pm. Your week, together.</div>
+      <div class="card-body">Every standard roll develops simultaneously for all members on Sunday at 9pm local time. It's a shared event — you and your people opening the same week's worth of sealed moments at the same time. You hear each other's voices from the week. You see what everyone was doing when you weren't together. The notification isn't "your photos are ready." It's "your roll is developing in 30 minutes." That's a social appointment. That's what neither Dispo nor Lapse ever built.</div>
+    </div>
+
+    <div class="card card-red" style="margin-bottom:32px">
+      <div class="card-label">Mechanic 03 — Time capsule mode</div>
+      <div class="card-title">Some rolls develop in a year.</div>
+      <div class="card-body">When creating a roll, choose when it develops: this Sunday, one month, six months, or a custom date (graduation day, the end of summer, New Year's). Long-horizon rolls become precious. You forget you shot them. They arrive as a letter from a past version of yourself and your people. This is the feature that turns a camera app into relationship infrastructure — and it makes churn nearly impossible, because leaving means missing the develop event your friends are waiting for.</div>
+    </div>
+
+    <div class="h3">The Monetization Feature</div>
+    <div class="card card-green" style="margin-bottom:32px">
+      <div class="card-label">Physical prints — revenue at peak emotion</div>
+      <div class="card-title">The develop moment is the purchase trigger.</div>
+      <div class="card-body">When a roll develops, the app automatically assembles a beautifully laid-out print book — photos with voice memo transcriptions in an editorial format. One tap to order. $14–22 depending on size, shipped in 5–7 days via Gelato's print-on-demand API. This is the exact moment of maximum emotional engagement — you just experienced something meaningful with people you love — and there's a physical version available one tap away. This is how Develop generates revenue from session one, with no ads, no data selling, and no VC dependency.</div>
+    </div>
+
+    <div class="h3">Competitive Positioning</div>
+    <div class="comp-row">
+      <div class="comp-cell header">Feature</div>
+      <div class="comp-cell header">Dispo / Lapse</div>
+      <div class="comp-cell header highlight">Develop</div>
+    </div>
+    <div class="comp-row">
+      <div class="comp-cell">Core mechanic</div>
+      <div class="comp-cell">Delayed photo reveal</div>
+      <div class="comp-cell highlight win">Photo + voice memo, sealed together</div>
+    </div>
+    <div class="comp-row">
+      <div class="comp-cell">Social structure</div>
+      <div class="comp-cell">Followers / public feed</div>
+      <div class="comp-cell highlight win">Max 8 people, intimate group only</div>
+    </div>
+    <div class="comp-row">
+      <div class="comp-cell">Retention mechanic</div>
+      <div class="comp-cell lose">Novelty (fades in weeks)</div>
+      <div class="comp-cell highlight win">Weekly ritual + multi-horizon rolls</div>
+    </div>
+    <div class="comp-row">
+      <div class="comp-cell">Revenue model</div>
+      <div class="comp-cell lose">None (Lapse had $0 revenue)</div>
+      <div class="comp-cell highlight win">Prints at develop + Vault subscription</div>
+    </div>
+    <div class="comp-row">
+      <div class="comp-cell">Time horizons</div>
+      <div class="comp-cell">Hours to days</div>
+      <div class="comp-cell highlight win">Days, months, or years</div>
+    </div>
+    <div class="comp-row">
+      <div class="comp-cell">Churn trigger</div>
+      <div class="comp-cell">Boredom</div>
+      <div class="comp-cell highlight win">Must miss a shared develop event</div>
+    </div>
+    <div class="comp-row">
+      <div class="comp-cell">AI-replaceability</div>
+      <div class="comp-cell lose">Filters = replicable anywhere</div>
+      <div class="comp-cell highlight win">Voice memos = permanently irreplaceable</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     MARKET
+══════════════════════════════════ -->
+<section id="market" class="section">
+  <div class="content">
+    <div class="section-header">
+      <div class="section-eyebrow">Market Analysis</div>
+      <div class="section-title">A large market with a<br><em>specific entry point</em></div>
+      <div class="section-subtitle">Don't chase the whole market on day one. Own Berkeley. Then own college students. Then expand outward.</div>
+    </div>
+
+    <div class="h4">Market sizing</div>
+    <div class="grid-3">
+      <div class="metric-card">
+        <span class="metric-num" style="font-size:26px">$4.2B</span>
+        <span class="metric-label">TAM</span>
+        <span class="metric-sub">Global photo memory + social app market (2025)</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-num" style="font-size:26px">$680M</span>
+        <span class="metric-label">SAM</span>
+        <span class="metric-sub">US 18–30 year olds using social photo apps + print services</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-num" style="font-size:26px">$22M</span>
+        <span class="metric-label">SOM (Year 2)</span>
+        <span class="metric-sub">Realistic addressable market with 100k active users</span>
+      </div>
+    </div>
+
+    <div class="h3">Why college students first</div>
+    <div class="prose">College students are the ideal beachhead for three reasons that compound on each other. <strong>First, density.</strong> 45,000 people in one square mile at Berkeley, all living the specific emotional moment Develop is designed for — the first months of meeting people who will become lifelong relationships. <strong>Second, virality structure.</strong> College friend groups overlap. One person on Develop who loves it tells their seven closest friends, six of whom go to school together and see each other daily. The social pressure to join is immediate and organic. <strong>Third, print purchasing power.</strong> College students are the primary buyers of photo books, disposable cameras, and physical memory products — the Chatbooks and Artifact Uprising demographic, reachable at the exact moment they're forming relationships they want to remember.</div>
+
+    <div class="h3">The comparable — Chatbooks</div>
+    <div class="card card-accent">
+      <div class="card-label">Proof the print monetization works at scale</div>
+      <div class="card-title">Chatbooks built a $100M+/year business on exactly this model.</div>
+      <div class="card-body">Chatbooks connects to your phone camera roll and automatically creates monthly photo books you can order. No fancy mechanic. No social layer. Just "here are your photos, press order." They passed $100M in annual revenue doing this. Develop has the same print monetization model, but wrapped around a far more emotionally powerful delivery mechanism — the shared reveal, the voice memo, the ritual. The conversion rate at a develop moment will be dramatically higher than Chatbooks' because the emotional context is incomparable. If Chatbooks can do $100M with a boring camera roll, Develop can do it with a weekly event people care about.</div>
+    </div>
+
+    <div class="h3">Why now — three timing signals</div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-label">Signal 01</div>
+        <div class="card-title">Lapse just removed its social features</div>
+        <div class="card-body" style="font-size:13px">November 2025. The closest competitor publicly collapsed. There are millions of users actively looking for an alternative with no clear winner.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Signal 02</div>
+        <div class="card-title">Gen Z nostalgia is peaking</div>
+        <div class="card-body" style="font-size:13px">Disposable cameras, film photography, and physical prints are all experiencing a cultural resurgence. The appetite for "slower," more intentional media is at a decade high.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Signal 03</div>
+        <div class="card-title">AI authenticity crisis</div>
+        <div class="card-body" style="font-size:13px">As AI floods every feed with generated content, anything provably human — a real voice, a real unfiltered moment — becomes dramatically more valuable. Develop's voice memo is permanently, structurally irreplaceable.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     ROADMAP
+══════════════════════════════════ -->
+<section id="roadmap" class="section">
+  <div class="content">
+    <div class="section-header">
+      <div class="section-eyebrow">Development Roadmap</div>
+      <div class="section-title">18 months from <em>idea to Series A</em></div>
+      <div class="section-subtitle">Four phases. Zero capital required through Phase 2. Revenue begins in Phase 1.</div>
+    </div>
+
+    <div class="roadmap">
+      <div class="roadmap-track"></div>
+
+      <!-- Phase 0 -->
+      <div class="phase current">
+        <div class="phase-dot">0</div>
+        <div class="phase-content">
+          <div class="phase-header">
+            <div class="phase-title">Before you write a line of code</div>
+            <div class="phase-time">Week 0 — Now</div>
+          </div>
+          <ul class="phase-tasks">
+            <li><strong>Run one roll manually.</strong> Start a shared iCloud album or WhatsApp group with 7 friends this week. Ask everyone to add a photo + a voice note every day. Open it all together on Sunday. Pay attention to how it feels. That's your product research.</li>
+            <li><strong>Talk to 20 people about the problem</strong> — not the product. Ask: "How do you feel about your current photo habits? What happens to photos after you take them?" Listen for the pain.</li>
+            <li><strong>Decide your tech stack.</strong> React Native (Expo) for the app. Supabase for auth + storage + database. Gelato API for print fulfillment. Stripe for payments. All have free tiers.</li>
+            <li><strong>Set up accounts:</strong> Supabase, Gelato, Stripe, Apple Developer ($99/year — your one real cost), Expo.</li>
+          </ul>
+          <div class="phase-milestone"><span class="ms-label">Milestone:</span> <span class="ms-amber">Run 1 manual roll with friends. Know the product works emotionally before touching code.</span></div>
+        </div>
+      </div>
+
+      <!-- Phase 1 -->
+      <div class="phase">
+        <div class="phase-dot">1</div>
+        <div class="phase-content">
+          <div class="phase-header">
+            <div class="phase-title">MVP — The core loop</div>
+            <div class="phase-time">Weeks 1–4</div>
+          </div>
+          <ul class="phase-tasks">
+            <li><strong>Week 1 — Auth + roll creation:</strong> User auth via Supabase (email or phone). Create a roll, invite friends via link. Group membership.</li>
+            <li><strong>Week 2 — Camera + voice mechanic:</strong> In-app camera capture. 10-second voice memo recording immediately after each photo. Both sealed and stored encrypted in Supabase storage. No preview.</li>
+            <li><strong>Week 3 — The develop unlock:</strong> Scheduled unlock logic — rolls unlock at Sunday 9pm. Push notifications via Expo. Reveal UI that plays photo + voice memo together.</li>
+            <li><strong>Week 4 — Print integration:</strong> Connect Gelato API. After a roll develops, auto-generate a print layout (photos + transcribed voice memos). Stripe checkout. Ship orders.</li>
+          </ul>
+          <div class="phase-milestone"><span class="ms-label">Milestone:</span> <span class="ms-green">First real roll develops with first print ordered. First dollar of revenue.</span></div>
+        </div>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="phase">
+        <div class="phase-dot">2</div>
+        <div class="phase-content">
+          <div class="phase-header">
+            <div class="phase-title">Beta — Time capsule + first 500 users</div>
+            <div class="phase-time">Weeks 5–12</div>
+          </div>
+          <ul class="phase-tasks">
+            <li><strong>Week 5–6 — Time capsule mode:</strong> Custom develop dates when creating a roll. UI that shows a countdown: "this roll develops in 47 days." Notification cadence for long-horizon rolls.</li>
+            <li><strong>Week 7–8 — Published rolls:</strong> Option to publish a developed roll as a shareable read-only web link. Password-protected. Becomes a graduation gift, a semester recap, a trip artifact.</li>
+            <li><strong>Week 9 — TestFlight beta:</strong> Invite first 50 users. Friends, family, Berkeley network. Gather feedback aggressively.</li>
+            <li><strong>Week 10–11 — Vault tier:</strong> $4.99/month subscription for unlimited roll storage, priority print processing, long-horizon time capsule access. Free tier: 1 active roll, Sunday develops only.</li>
+            <li><strong>Week 12 — App Store submission:</strong> Polish, fix bugs, submit. Target launch at start of Berkeley fall semester.</li>
+          </ul>
+          <div class="phase-milestone"><span class="ms-label">Milestone:</span> <span class="ms-green">App Store live. 500 real users. First 5 Vault subscribers. $800–1,200 MRR.</span></div>
+        </div>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="phase">
+        <div class="phase-dot">3</div>
+        <div class="phase-content">
+          <div class="phase-header">
+            <div class="phase-title">Growth — Own the college market</div>
+            <div class="phase-time">Months 4–9</div>
+          </div>
+          <ul class="phase-tasks">
+            <li><strong>Campus ambassador program:</strong> 1 ambassador per top-50 university. They run a roll with their friend group during orientation week. That's the demo. No ads needed.</li>
+            <li><strong>The semester roll:</strong> A product frame specifically for college — "open a roll on move-in day, develop it on the last day of finals." Every university student who hears this wants it immediately.</li>
+            <li><strong>Published roll SEO:</strong> Every published roll is a public web page. Over time, thousands of published rolls create significant organic search traffic ("how to make a photo time capsule," "disposable camera app for friends").</li>
+            <li><strong>Referral mechanic:</strong> When you invite someone to a roll, they get a 30-day Vault trial. Vault trial → conversion is your primary growth lever.</li>
+            <li><strong>PR push:</strong> Pitch the "Lapse is dead, Develop launched" story. Product Hunt launch. One well-placed TikTok of a develop moment (with permission) is worth 100 press releases.</li>
+          </ul>
+          <div class="phase-milestone"><span class="ms-label">Milestone:</span> <span class="ms-green">10,000 MAU. $15,000–25,000 MRR. Present at 30+ universities. Fundable.</span></div>
+        </div>
+      </div>
+
+      <!-- Phase 4 -->
+      <div class="phase">
+        <div class="phase-dot">4</div>
+        <div class="phase-content">
+          <div class="phase-header">
+            <div class="phase-title">Scale — Raise a pre-seed round</div>
+            <div class="phase-time">Months 10–18</div>
+          </div>
+          <ul class="phase-tasks">
+            <li><strong>Series A prep:</strong> You need 3 things to raise at Series A: 100k+ MAU, clear retention data (do people keep coming back after 3 months?), and a revenue growth rate investors can extrapolate.</li>
+            <li><strong>Enterprise rolls:</strong> Sell "Develop for Events" to wedding planners ($299/event), corporate retreat planners ($199/event), and university orientation offices. A captive audience of 200 people shooting together is a powerful organic acquisition engine.</li>
+            <li><strong>Expand the ritual:</strong> Annual rolls (birthdays, anniversaries). Family rolls (parents + kids). Relationship rolls (couples). Each new roll type unlocks a new user segment with zero product changes.</li>
+            <li><strong>International expansion:</strong> Gelato prints globally. The product works in any language — voice memos are language-agnostic. Japan, South Korea, and the UK are natural early international markets given their strong nostalgia/film culture.</li>
+          </ul>
+          <div class="phase-milestone"><span class="ms-label">Milestone:</span> <span class="ms-blue">100,000 MAU. $80–130k MRR. Series A raise of $3–6M at $15–25M valuation.</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     FINANCIALS
+══════════════════════════════════ -->
+<section id="financials" class="section">
+  <div class="content">
+    <div class="section-header">
+      <div class="section-eyebrow">Financial Projections</div>
+      <div class="section-title">Three scenarios. <em>Honest numbers.</em></div>
+      <div class="section-subtitle">All projections built bottom-up from unit economics. Conservative scenario assumes things go wrong. Optimistic assumes a viral moment.</div>
+    </div>
+
+    <div class="h4">Unit economics (the foundation everything is built on)</div>
+    <div class="grid-2" style="margin-bottom:32px">
+      <div class="card card-accent">
+        <div class="card-label">Print revenue per user</div>
+        <div class="card-title">$2.70 average revenue per active user per month</div>
+        <div class="card-body">Assumes 15% of active users order a print per roll at $18 average. Conservative — the emotional context of a develop moment drives significantly higher conversion than a standard print app. Chatbooks reports 25–30% monthly conversion at much lower emotional stakes.</div>
+      </div>
+      <div class="card card-green">
+        <div class="card-label">Subscription revenue per user</div>
+        <div class="card-title">$0.35 average revenue per active user per month</div>
+        <div class="card-body">Assumes 7% of MAU on Vault at $4.99/month. Low estimate — users with long-horizon time capsule rolls have very high willingness to pay for Vault because losing storage means losing a roll they've been building for months.</div>
+      </div>
+    </div>
+
+    <div class="h4">Choose your scenario</div>
+    <div class="scenario-tabs">
+      <div class="scenario-tab active cons" onclick="showScenario('cons', this)">Conservative</div>
+      <div class="scenario-tab base" onclick="showScenario('base', this)">Base Case</div>
+      <div class="scenario-tab opt" onclick="showScenario('opt', this)">Optimistic</div>
+    </div>
+
+    <!-- Conservative -->
+    <div id="scen-cons" class="scenario-panel active">
+      <table class="fin-table">
+        <tr><th>Month</th><th>MAU</th><th>Print Rev</th><th>Vault Rev</th><th class="num">Total MRR</th></tr>
+        <tr class="section-row"><td colspan="5">Phase 1 — MVP</td></tr>
+        <tr><td>Month 1</td><td>80</td><td>$216</td><td>$28</td><td class="num">$244</td></tr>
+        <tr><td>Month 2</td><td>150</td><td>$405</td><td>$52</td><td class="num">$457</td></tr>
+        <tr><td>Month 3</td><td>280</td><td>$756</td><td>$98</td><td class="num">$854</td></tr>
+        <tr class="section-row"><td colspan="5">Phase 2 — Beta Launch</td></tr>
+        <tr><td>Month 4</td><td>500</td><td>$1,350</td><td>$175</td><td class="num">$1,525</td></tr>
+        <tr><td>Month 6</td><td>900</td><td>$2,430</td><td>$315</td><td class="num">$2,745</td></tr>
+        <tr class="section-row"><td colspan="5">Phase 3 — Growth</td></tr>
+        <tr><td>Month 9</td><td>2,500</td><td>$6,750</td><td>$875</td><td class="num">$7,625</td></tr>
+        <tr><td>Month 12</td><td>5,000</td><td>$13,500</td><td>$1,750</td><td class="num pos">$15,250</td></tr>
+        <tr class="highlight"><td>Month 18</td><td>12,000</td><td>$32,400</td><td>$4,200</td><td class="num pos">$36,600</td></tr>
+      </table>
+    </div>
+
+    <!-- Base Case -->
+    <div id="scen-base" class="scenario-panel">
+      <table class="fin-table">
+        <tr><th>Month</th><th>MAU</th><th>Print Rev</th><th>Vault Rev</th><th class="num">Total MRR</th></tr>
+        <tr class="section-row"><td colspan="5">Phase 1 — MVP</td></tr>
+        <tr><td>Month 1</td><td>150</td><td>$405</td><td>$52</td><td class="num">$457</td></tr>
+        <tr><td>Month 2</td><td>400</td><td>$1,080</td><td>$140</td><td class="num">$1,220</td></tr>
+        <tr><td>Month 3</td><td>900</td><td>$2,430</td><td>$315</td><td class="num">$2,745</td></tr>
+        <tr class="section-row"><td colspan="5">Phase 2 — Beta + App Store</td></tr>
+        <tr><td>Month 4</td><td>2,000</td><td>$5,400</td><td>$700</td><td class="num">$6,100</td></tr>
+        <tr><td>Month 6</td><td>6,000</td><td>$16,200</td><td>$2,100</td><td class="num">$18,300</td></tr>
+        <tr class="section-row"><td colspan="5">Phase 3 — Growth</td></tr>
+        <tr><td>Month 9</td><td>18,000</td><td>$48,600</td><td>$6,300</td><td class="num">$54,900</td></tr>
+        <tr><td>Month 12</td><td>40,000</td><td>$108,000</td><td>$14,000</td><td class="num pos">$122,000</td></tr>
+        <tr class="highlight"><td>Month 18</td><td>100,000</td><td>$270,000</td><td>$35,000</td><td class="num pos">$305,000</td></tr>
+      </table>
+    </div>
+
+    <!-- Optimistic -->
+    <div id="scen-opt" class="scenario-panel">
+      <table class="fin-table">
+        <tr><th>Month</th><th>MAU</th><th>Print Rev</th><th>Vault Rev</th><th class="num">Total MRR</th></tr>
+        <tr class="section-row"><td colspan="5">Phase 1 — Viral moment early</td></tr>
+        <tr><td>Month 1</td><td>500</td><td>$1,350</td><td>$175</td><td class="num">$1,525</td></tr>
+        <tr><td>Month 2</td><td>2,000</td><td>$5,400</td><td>$700</td><td class="num">$6,100</td></tr>
+        <tr><td>Month 3</td><td>6,000</td><td>$16,200</td><td>$2,100</td><td class="num">$18,300</td></tr>
+        <tr class="section-row"><td colspan="5">Phase 2 — Exponential spread</td></tr>
+        <tr><td>Month 4</td><td>15,000</td><td>$40,500</td><td>$5,250</td><td class="num">$45,750</td></tr>
+        <tr><td>Month 6</td><td>50,000</td><td>$135,000</td><td>$17,500</td><td class="num">$152,500</td></tr>
+        <tr class="section-row"><td colspan="5">Phase 3 — Market leadership</td></tr>
+        <tr><td>Month 9</td><td>150,000</td><td>$405,000</td><td>$52,500</td><td class="num">$457,500</td></tr>
+        <tr><td>Month 12</td><td>350,000</td><td>$945,000</td><td>$122,500</td><td class="num pos">$1,067,500</td></tr>
+        <tr class="highlight"><td>Month 18</td><td>1,000,000</td><td>$2,700,000</td><td>$350,000</td><td class="num pos">$3,050,000</td></tr>
+      </table>
+    </div>
+
+    <div class="h4" style="margin-top:32px">Cost structure — why this works without capital</div>
+    <table class="fin-table">
+      <tr><th>Cost item</th><th>Month 1</th><th>Month 6</th><th>Month 12</th><th>Notes</th></tr>
+      <tr><td class="row-label">Supabase (storage + db)</td><td>$0</td><td>$25</td><td>$100</td><td>Free tier covers first 500 users</td></tr>
+      <tr><td class="row-label">Gelato print fulfillment</td><td>COGS</td><td>COGS</td><td>COGS</td><td>~55% of print revenue (print cost + shipping)</td></tr>
+      <tr><td class="row-label">Apple Developer</td><td>$99/yr</td><td>—</td><td>$99/yr</td><td>One-time annual fee</td></tr>
+      <tr><td class="row-label">Stripe fees</td><td>2.9%</td><td>2.9%</td><td>2.9%</td><td>Standard processing fee</td></tr>
+      <tr><td class="row-label">Expo (push notifications)</td><td>$0</td><td>$0</td><td>$29</td><td>Free through first 10k users</td></tr>
+      <tr><td class="row-label">Your time</td><td>—</td><td>—</td><td>—</td><td>The only real cost. Protect it.</td></tr>
+      <tr class="highlight"><td>Net margin (non-print)</td><td colspan="3">~93%</td><td>Vault subscription is nearly pure margin</td></tr>
+      <tr class="highlight"><td>Gross margin (prints)</td><td colspan="3">~45%</td><td>After Gelato COGS and Stripe fees</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     GO-TO-MARKET
+══════════════════════════════════ -->
+<section id="gtm" class="section">
+  <div class="content">
+    <div class="section-header">
+      <div class="section-eyebrow">Go-to-Market Strategy</div>
+      <div class="section-title">Own Berkeley. <em>Then own college.</em><br>Then own everyone.</div>
+      <div class="section-subtitle">Three concentric rings of expansion, each one unlocked by the previous. No paid advertising until Month 9 at earliest.</div>
+    </div>
+
+    <div class="h3">Ring 1 — Berkeley (Months 1–3)</div>
+    <div class="prose">You have a $0 acquisition cost beachhead that most founders would pay millions for. Use it completely. The goal of Ring 1 is not revenue — it's proof. Proof that people use the product, come back, and tell their friends.</div>
+
+    <div class="checklist" style="margin-bottom:32px">
+      <div class="check-item">
+        <div class="check-icon ci-now">→</div>
+        <div class="check-text"><strong>This summer, before school starts:</strong> Run a roll with your 8 closest friends. The "last summer before college" roll. Develop it on the Sunday before you all leave. That story — and how it felt — is your founding narrative.</div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon ci-now">→</div>
+        <div class="check-text"><strong>Move-in week at Berkeley:</strong> Post in every Haas Facebook group, Berkeley class Discord, and dorm GroupMe: "I built an app for the people you're meeting this week. Open a roll with your new friends. Develop it at the end of your first semester." This is perfect timing — people are literally looking for ways to connect with new people.</div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon ci-now">→</div>
+        <div class="check-text"><strong>The semester roll campaign:</strong> "Open a roll on move-in day. Develop it on the last day of finals." Position it explicitly. Print 50 flyers. Leave them in the Haas building, Sather Gate, and the RSF. Low-tech, but Berkeley students have high signal-to-noise attention for things that feel authentic.</div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon ci-next">○</div>
+        <div class="check-text"><strong>Find 3 campus ambassadors:</strong> Offer free Vault tier for life to 3 socially connected Berkeley students who run a roll with their friend group and post about it. Not influencers. Just genuinely connected people. The authenticity matters more than the reach.</div>
+      </div>
+    </div>
+
+    <div class="h3">Ring 2 — College market (Months 4–9)</div>
+    <div class="prose">Once you have 10 active Berkeley friend groups using Develop, you have a blueprint. Replicate it. One ambassador per target university. The product doesn't change — only the campus.</div>
+
+    <div class="checklist" style="margin-bottom:32px">
+      <div class="check-item">
+        <div class="check-icon ci-next">○</div>
+        <div class="check-text"><strong>Ambassador program:</strong> Target UC system first (UCLA, UCSD, UC Davis — all within network). Then expand to Stanford, USC, NYU, Michigan. Each ambassador gets a Vault account and a referral code. Their friend group joining through the code = their comp.</div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon ci-next">○</div>
+        <div class="check-text"><strong>Product Hunt launch:</strong> Coordinate with your ambassador network. Launch on a Tuesday. Get 500+ upvotes. Become Product of the Day. This generates 2,000–5,000 signups from people who will try anything that wins Product Hunt.</div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon ci-next">○</div>
+        <div class="check-text"><strong>The published roll play:</strong> Every developed roll can be published as a shareable link. Encourage users to share their published rolls on social media. Each published roll is a living advertisement. Its existence on the internet generates organic search traffic forever.</div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon ci-next">○</div>
+        <div class="check-text"><strong>Pitch "Develop for Graduation"</strong> to graduation gift registries, senior class committees, and university stores. A graduation roll — opened at the start of senior year, developed on graduation day — is a product that writes its own marketing copy.</div>
+      </div>
+    </div>
+
+    <div class="h3">Ring 3 — Viral moment (when it happens)</div>
+    <div class="card card-accent">
+      <div class="card-label">The content you need to exist</div>
+      <div class="card-title">One TikTok of a develop moment, with permission, will do more than any campaign.</div>
+      <div class="card-body">The develop moment — 8 people opening a week's worth of sealed photos and voice memos simultaneously — is inherently emotional and inherently content. You don't need to manufacture it. You need to recognize when it happens naturally, ask permission, and share it authentically. A 60-second TikTok of a friend group hearing each other's voices from the week — laughing, surprised, moved — will drive more downloads than $50,000 of Facebook ads. Don't force it. Let it happen and capture it when it does.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     RISKS
+══════════════════════════════════ -->
+<section id="risks" class="section">
+  <div class="content">
+    <div class="section-header">
+      <div class="section-eyebrow">Risk Analysis</div>
+      <div class="section-title">The honest list of<br><em>what could kill this</em></div>
+      <div class="section-subtitle">Every risk has a mitigation. The ones that don't are the ones that will surprise you. Stay close to users and you'll see them coming.</div>
+    </div>
+
+    <div class="risk-row">
+      <div>
+        <div class="risk-name">Cold start / empty rolls</div>
+        <div class="risk-badge rb-high">High risk</div>
+      </div>
+      <div></div>
+      <div class="risk-mitigation">If users can't fill a roll because their friends aren't on the app, they churn immediately. <strong>Mitigation:</strong> Make rolls work with as few as 2 people. Enable "solo rolls" for time capsule mode. Seed every new user with a pre-filled "starter roll" from the team showing what a developed roll feels like before they've built their own network on the app.</div>
+    </div>
+
+    <div class="risk-row">
+      <div>
+        <div class="risk-name">Novelty collapse (the Lapse problem)</div>
+        <div class="risk-badge rb-high">High risk</div>
+      </div>
+      <div></div>
+      <div class="risk-mitigation">The delayed reveal could feel gimmicky after a few rolls. <strong>Mitigation:</strong> The voice memo is the structural defense here — it adds new emotional depth to every roll that a photo alone doesn't have. Long-horizon time capsule rolls extend engagement to months. Track Week 4 retention obsessively. If it's below 40%, fix this before scaling anything.</div>
+    </div>
+
+    <div class="risk-row">
+      <div>
+        <div class="risk-name">Storage costs at scale</div>
+        <div class="risk-badge rb-high">High risk</div>
+      </div>
+      <div></div>
+      <div class="risk-mitigation">This is literally what killed Lapse. Audio + photo storage for 100k users gets expensive fast. <strong>Mitigation:</strong> Compress aggressively (voice memos don't need high fidelity — 32kbps mono is fine). Delete rolls from server after 30 days post-develop unless user is on Vault tier. Vault subscription is partially a storage product — that's the revenue covering the cost.</div>
+    </div>
+
+    <div class="risk-row">
+      <div>
+        <div class="risk-name">Big Tech copies the mechanic</div>
+        <div class="risk-badge rb-med">Medium risk</div>
+      </div>
+      <div></div>
+      <div class="risk-mitigation">Instagram or Snapchat adds a "develop" feature. <strong>Mitigation:</strong> They can copy the mechanic but not the ritual. Your user base, their specific rolls, their voice memories — those are irreplaceable. Move fast enough that by the time a big platform copies you, you have 1M users who are emotionally invested in Develop specifically. Speed is your defense.</div>
+    </div>
+
+    <div class="risk-row">
+      <div>
+        <div class="risk-name">Print logistics failures</div>
+        <div class="risk-badge rb-med">Medium risk</div>
+      </div>
+      <div></div>
+      <div class="risk-mitigation">Gelato ships a bad print, delivers late, or raises prices. <strong>Mitigation:</strong> Maintain relationships with 2 print API providers (Gelato + Printful) so you can switch if needed. Test print quality yourself before launch. Build a simple re-order flow so a bad print = a replacement, not a churned user.</div>
+    </div>
+
+    <div class="risk-row">
+      <div>
+        <div class="risk-name">Privacy concerns / voice data</div>
+        <div class="risk-badge rb-med">Medium risk</div>
+      </div>
+      <div></div>
+      <div class="risk-mitigation">Users may be nervous about storing voice recordings. <strong>Mitigation:</strong> Be radically transparent. Publish a plain-English privacy policy. End-to-end encrypt voice memos (only roll members can hear them). Never use voice data for any other purpose. Build "delete everything" into the settings as a prominent, easy option.</div>
+    </div>
+
+    <div class="risk-row">
+      <div>
+        <div class="risk-name">Founder burnout / solo building</div>
+        <div class="risk-badge rb-med">Medium risk</div>
+      </div>
+      <div></div>
+      <div class="risk-mitigation">Building an app alone while starting college is genuinely hard. <strong>Mitigation:</strong> Find one co-founder at Berkeley — ideally a CS student — in the first two weeks of school. SCET (Sutardja Center for Entrepreneurship) and Haas SBP are full of people looking for exactly this. Ship the MVP before school starts so you're not learning React Native during midterms.</div>
+    </div>
+
+    <div class="risk-row" style="border-bottom:none">
+      <div>
+        <div class="risk-name">You personally lose interest</div>
+        <div class="risk-badge rb-low">Low risk</div>
+      </div>
+      <div></div>
+      <div class="risk-mitigation">The most honest risk. You've asked for ideas four times. <strong>Mitigation:</strong> Run the manual roll this week. If the develop moment with your actual friends doesn't make you want to build this — don't. But if it does, you'll have more intrinsic motivation than any idea you could have been talked into from a list.</div>
+    </div>
+
+    <div class="pullquote" style="margin-top:40px">
+      <p>"Every risk on this list is manageable. The one that isn't on the list is the one that will matter. Stay close to your users. They'll tell you what it is."</p>
+      <cite>The only risk management advice that actually works</cite>
+    </div>
+
+  </div>
+</section>
+
+<script>
+function showSection(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function showScenario(id, el) {
+  document.querySelectorAll('.scenario-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.scenario-tab').forEach(t => t.classList.remove('active', 'cons', 'base', 'opt'));
+  document.getElementById('scen-' + id).classList.add('active');
+  el.classList.add('active', id === 'cons' ? 'cons' : id === 'base' ? 'base' : 'opt');
+}
+</script>
+</body>
+</html>
